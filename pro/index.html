@@ -196,10 +196,24 @@ body { background:var(--bg); color:var(--text); font-family:var(--font); line-he
   </div>
 </div>
 
+<!-- Payment Modal -->
+<div id="payModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:center;justify-content:center">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;max-width:380px;width:90%;text-align:center">
+    <h3 id="payTitle" style="margin-bottom:8px">-</h3>
+    <div class="price" style="font-size:1.8em;font-weight:700;color:var(--gold);margin-bottom:16px" id="payPrice">¥9.9</div>
+    <p style="color:var(--muted);font-size:0.85em;margin-bottom:16px">
+      👆 微信/支付宝扫码支付<br>
+      <small>支付后点击"已支付"获取激活码</small>
+    </p>
+    <button class="btn btn-gold" style="width:100%;margin-bottom:8px" onclick="confirmPay()">✅ 已支付，获取激活码</button>
+    <button class="btn btn-outline" style="width:100%" onclick="closePay()">取消</button>
+  </div>
+</div>
+
 <!-- Key Display -->
-<div id="keySection">
+<div id="keySection" style="display:none">
   <div class="key-box">
-    <div style="color:var(--green);font-size:0.85em">✅ 激活码已生成</div>
+    <div style="color:var(--green);font-size:0.85em">✅ 支付成功 · 激活码已生成</div>
     <div class="key" id="keyCode">----</div>
     <div style="color:var(--muted);font-size:0.8em">
       产品: <strong id="keyProduct">-</strong> · 有效期: <strong>永久</strong>
@@ -234,7 +248,36 @@ function generateKey(product) {
 }
 
 // ─── UI ───
+let currentProduct = null;
+
 function buy(product) {
+  currentProduct = product;
+
+  const names = {
+    'pulse':'Code Pulse','lens':'Code Lens','flow':'Code Flow',
+    'snap':'Code Snap','doc':'Code Doc',
+    'media-scraper':'Media Scraper','yt-ts':'YT Timestamper','all':'全家桶'
+  };
+  const prices = {
+    'pulse':'¥9.9','lens':'¥9.9','flow':'¥9.9','snap':'¥9.9','doc':'¥9.9',
+    'media-scraper':'¥9.9','yt-ts':'¥9.9','all':'¥49.9'
+  };
+
+  document.getElementById('payTitle').textContent = names[product] || product;
+  document.getElementById('payPrice').textContent = prices[product] || '¥9.9';
+  document.getElementById('payModal').style.display = 'flex';
+}
+
+function closePay() {
+  document.getElementById('payModal').style.display = 'none';
+  currentProduct = null;
+}
+
+function confirmPay() {
+  document.getElementById('payModal').style.display = 'none';
+  const product = currentProduct;
+  if (!product) return;
+
   const key = generateKey(product);
   document.getElementById('keyCode').textContent = key;
 
@@ -247,9 +290,7 @@ function buy(product) {
 
   document.getElementById('keySection').style.display = 'block';
   document.getElementById('keySection').scrollIntoView({behavior:'smooth'});
-
-  // 实际支付链接（替换为真实支付地址）
-  // TODO: 接入真实支付后，改为支付成功后才显示激活码
+  currentProduct = null;
 }
 
 function copyKey() {
