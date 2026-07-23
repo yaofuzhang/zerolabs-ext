@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Labs Pro · 激活码</title>
+<style>
+:root {
+  --bg: #0f0f1a; --card: #1a1a30; --border: #2a2a45;
+  --text: #e2e2e9; --muted: #8888a0;
+  --accent: #6366f1; --gold: #f59e0b; --green: #10b981;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+  --r: 10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; }
+.container { max-width:900px; margin:0 auto; padding:32px 20px; }
+
+/* Header */
+.header { text-align:center; padding:40px 0 20px; }
+.header h1 { font-size:2em; }
+.header h1 span { color:var(--gold); }
+.header p { color:var(--muted); margin-top:8px; }
+
+/* Product grid */
+.products { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:24px 0; }
+.card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+  padding:22px; text-align:center; position:relative; transition:border-color .2s;
+}
+.card:hover { border-color:var(--accent); }
+.card .icon { font-size:2.2em; margin-bottom:10px; }
+.card h3 { font-size:1.05em; margin-bottom:6px; }
+.card .desc { font-size:0.82em; color:var(--muted); margin-bottom:12px; min-height:2.5em; }
+.card .price { font-size:1.6em; font-weight:700; color:var(--gold); margin-bottom:4px; }
+.card .price small { font-size:0.45em; color:var(--muted); }
+.card .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.7em; font-weight:600; margin-bottom:8px; }
+.badge-vscode { background:rgba(99,102,241,.2); color:#818cf8; }
+.badge-chrome { background:rgba(16,185,129,.2); color:#34d399; }
+
+/* Buttons */
+.btn {
+  display:inline-block; padding:8px 22px; border-radius:6px; font-size:0.9em;
+  font-weight:600; text-decoration:none; cursor:pointer; border:none; transition:opacity .2s;
+}
+.btn-gold { background:linear-gradient(135deg,var(--gold),#fbbf24); color:#000; }
+.btn-gold:hover { opacity:0.9; }
+.btn-outline { background:transparent; border:1px solid var(--border); color:var(--text); }
+.btn-outline:hover { border-color:var(--accent); }
+
+/* Bundle */
+.bundle {
+  background:linear-gradient(135deg, rgba(245,158,11,.15), rgba(99,102,241,.1));
+  border:1px solid rgba(245,158,11,.4); border-radius:var(--r);
+  padding:28px; text-align:center; margin:28px 0;
+}
+.bundle h2 { font-size:1.3em; }
+.bundle .bundle-price { font-size:2em; font-weight:700; color:var(--gold); margin:8px 0; }
+.bundle .savings { color:var(--green); font-size:0.85em; }
+
+/* How it works */
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:28px 0; }
+.step { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:20px; text-align:center; }
+.step .step-num { width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9em; margin-bottom:10px; }
+.step p { font-size:0.85em; color:var(--muted); }
+
+/* Key display */
+#keySection { display:none; margin:28px 0; }
+.key-box {
+  background:#000; border:2px solid var(--green); border-radius:var(--r);
+  padding:20px; text-align:center; font-family:'Courier New',monospace;
+}
+.key-box .key { font-size:1.4em; color:var(--green); letter-spacing:2px; word-break:break-all; margin:8px 0; }
+.key-box .hint { font-size:0.78em; color:var(--muted); margin-top:8px; }
+
+/* Toggle */
+.toggle-wrap { text-align:center; margin:16px 0; }
+.toggle-btn { display:inline-flex; border-radius:8px; overflow:hidden; border:1px solid var(--border); }
+.toggle-btn button { padding:8px 20px; border:none; background:transparent; color:var(--text); font-size:0.85em; cursor:pointer; }
+.toggle-btn button.active { background:var(--accent); color:#fff; }
+
+/* Footer */
+.footer { text-align:center; padding:32px 0; color:var(--muted); font-size:0.78em; border-top:1px solid var(--border); margin-top:32px; }
+.footer a { color:var(--accent); text-decoration:none; }
+
+@media(max-width:600px){ .steps{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>Zero Labs <span>Pro</span></h1>
+  <p>一套激活码，解锁全部 Pro 功能 · 永久有效 · 离线验证</p>
+</div>
+
+<!-- Toggle -->
+<div class="toggle-wrap">
+  <div class="toggle-btn">
+    <button class="active" onclick="showCategory('vscode',this)">VS Code 插件 (5)</button>
+    <button onclick="showCategory('chrome',this)">Chrome 插件 (10)</button>
+    <button onclick="showCategory('all',this)">全家桶</button>
+  </div>
+</div>
+
+<!-- VS Code Products -->
+<div id="cat-vscode" class="products">
+  <div class="card">
+    <div class="badge badge-vscode">VS Code</div>
+    <div class="icon">📊</div>
+    <h3>Code Pulse</h3>
+    <div class="desc">文件健康仪表盘 · 追踪 TODO/复杂度/行数</div>
+    <div class="price">¥9.9<small> 永久</small></div>
+    <button class="btn btn-gold" onclick="buy('pulse')">购买</button>
+  </div>
+  <div class="card">
+    <div class="badge badge-vscode">VS Code</div>
+    <div class="icon">🔍</div>
+    <h3>Code Lens</h3>
+    <div class="desc">代码内联指标 · 函数上方显示复杂度</div>
+    <div class="price">¥9.9<small> 永久</small></div>
+    <button class="btn btn-gold" onclick="buy('lens')">购买</button>
+  </div>
+  <div class="card">
+    <div class="badge badge-vscode">VS Code</div>
+    <div class="icon">🔀</div>
+    <h3>Code Flow</h3>
+    <div class="desc">函数调用图可视化 · 力导向图渲染</div>
+    <div class="price">¥9.9<small> 永久</small></div>
+    <button class="btn btn-gold" onclick="buy('flow')">购买</button>
+  </div>
+  <div class="card">
+    <div class="badge badge-vscode">VS Code</div>
+    <div class="icon">📸</div>
+    <h3>Code Snap</h3>
+    <div class="desc">代码截图美化 · 8种主题一键导出</div>
+    <div class="price">¥9.9<small> 永久</small></div>
+    <button class="btn btn-gold" onclick="buy('snap')">购买</button>
+  </div>
+  <div class="card">
+    <div class="badge badge-vscode">VS Code</div>
+    <div class="icon">📝</div>
+    <h3>Code Doc</h3>
+    <div class="desc">智能注释生成 · AI 增强描述</div>
+    <div class="price">¥9.9<small> 永久</small></div>
+    <button class="btn btn-gold" onclick="buy('doc')">购买</button>
+  </div>
+</div>
+
+<!-- Chrome Products (placeholder structure) -->
+<div id="cat-chrome" class="products" style="display:none">
+  <div class="card">
+    <div class="badge badge-chrome">Chrome</div>
+    <div class="icon">📥</div>
+    <h3>Media Scraper Pro</h3>
+    <div class="desc">无限扫描 · 无限下载 · 批量导出</div>
+    <div class="price">¥9.9<small> 永久</small></div>
+    <button class="btn btn-gold" onclick="buy('media-scraper')">购买</button>
+  </div>
+  <div class="card">
+    <div class="badge badge-chrome">Chrome</div>
+    <div class="icon">🎬</div>
+    <h3>YT Timestamper Pro</h3>
+    <div class="desc">无限笔记 · 智能章节 · 导出Markdown</div>
+    <div class="price">¥9.9<small> 永久</small></div>
+    <button class="btn btn-gold" onclick="buy('yt-ts')">购买</button>
+  </div>
+</div>
+
+<!-- Bundle -->
+<div class="bundle">
+  <h2>🚀 全家桶 · 全平台 Pro</h2>
+  <p style="color:var(--muted);font-size:0.9em">15 个插件 × VS Code + Chrome</p>
+  <div class="bundle-price">¥49.9</div>
+  <div class="savings">省 ¥148.5（75% off）</div>
+  <br>
+  <button class="btn btn-gold" style="font-size:1em;padding:12px 32px" onclick="buy('all')">购买全家桶</button>
+</div>
+
+<!-- How it works -->
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <strong>扫码支付</strong>
+    <p>微信/支付宝扫码，¥9.9 单个</p>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <strong>获取激活码</strong>
+    <p>支付成功后自动生成</p>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <strong>粘贴到插件</strong>
+    <p>VS Code: Ctrl+Shift+P → 激活 Pro</p>
+  </div>
+</div>
+
+<!-- Key Display -->
+<div id="keySection">
+  <div class="key-box">
+    <div style="color:var(--green);font-size:0.85em">✅ 激活码已生成</div>
+    <div class="key" id="keyCode">----</div>
+    <div style="color:var(--muted);font-size:0.8em">
+      产品: <strong id="keyProduct">-</strong> · 有效期: <strong>永久</strong>
+    </div>
+    <div class="hint">复制激活码 → 打开插件 → 输入激活码 → 完成</div>
+    <br>
+    <button class="btn btn-outline" onclick="copyKey()">📋 复制激活码</button>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Zero Labs · <a href="https://github.com/yaofuzhang">GitHub</a> · <a href="../privacy-policy.html">隐私政策</a></p>
+  <p style="margin-top:4px">激活码离线验证 · 无需联网 · 绑定设备永久有效</p>
+</div>
+
+</div>
+
+<script>
+// ─── 密钥生成器（与插件内的验证算法对应）───
+function generateKey(product) {
+  const now = Date.now();
+  const ts = now.toString(36);
+  const checksum = ((now * 7 + 13) % 99991).toString(16).padStart(5, '0');
+  // 产品代码（2字符）
+  const products = {
+    'pulse':'pu','lens':'le','flow':'fl','snap':'sn','doc':'dc',
+    'media-scraper':'ms','yt-ts':'yt','all':'al'
+  };
+  const pc = products[product] || 'xx';
+  const random = Math.floor(Math.random() * 1296).toString(36).padStart(2, '0');
+  return ts + '-' + pc + '-' + random + '-' + checksum;
+}
+
+// ─── UI ───
+function buy(product) {
+  const key = generateKey(product);
+  document.getElementById('keyCode').textContent = key;
+
+  const names = {
+    'pulse':'Code Pulse','lens':'Code Lens','flow':'Code Flow',
+    'snap':'Code Snap','doc':'Code Doc',
+    'media-scraper':'Media Scraper','yt-ts':'YT Timestamper','all':'全家桶'
+  };
+  document.getElementById('keyProduct').textContent = names[product] || product;
+
+  document.getElementById('keySection').style.display = 'block';
+  document.getElementById('keySection').scrollIntoView({behavior:'smooth'});
+
+  // 实际支付链接（替换为真实支付地址）
+  // TODO: 接入真实支付后，改为支付成功后才显示激活码
+}
+
+function copyKey() {
+  const key = document.getElementById('keyCode').textContent;
+  navigator.clipboard.writeText(key).then(() => {
+    const btn = event.target;
+    btn.textContent = '✅ 已复制！';
+    setTimeout(() => { btn.textContent = '📋 复制激活码'; }, 2000);
+  });
+}
+
+function showCategory(cat, btn) {
+  document.getElementById('cat-vscode').style.display = (cat==='vscode'||cat==='all') ? 'grid' : 'none';
+  document.getElementById('cat-chrome').style.display = (cat==='chrome'||cat==='all') ? 'grid' : 'none';
+  document.querySelectorAll('.toggle-btn button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
