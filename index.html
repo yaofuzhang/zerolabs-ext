@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Labs — 开发者效率工具矩阵 | Chrome 扩展 + VS Code 插件</title>
+<meta name="description" content="Zero Labs 出品：Chrome 扩展程序（翻译、截图、标签管理、密码生成、取色器）和 VS Code 插件（代码健康、内联指标、调用图、截图美化、智能注释）。免费 + Pro 模式。">
+<style>
+:root {
+  --bg:#0f0f1a;--card:#1a1a30;--border:#2a2a45;--text:#e2e2e9;--muted:#8888a0;
+  --accent:#6366f1;--gold:#f59e0b;--green:#10b981;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;
+  --r:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(16,185,129,.05))}
+.hero h1{font-size:2.4em;font-weight:800}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.1em;max-width:600px;margin:12px auto 0}
+.hero .badges{display:flex;justify-content:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.hero .badge{padding:6px 16px;border-radius:20px;font-size:0.85em;font-weight:600}
+.badge-1{background:rgba(16,185,129,.15);color:var(--green)}
+.badge-2{background:rgba(99,102,241,.15);color:#818cf8}
+.container{max-width:1000px;margin:0 auto;padding:24px 20px}
+.section{margin:32px 0}
+.section h2{font-size:1.4em;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .icon{font-size:2em;margin-bottom:8px}
+.card h3{font-size:1em;margin-bottom:4px}
+.card p{font-size:0.82em;color:var(--muted);margin-bottom:10px}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.card .tag{padding:2px 8px;border-radius:4px;font-size:0.7em;background:rgba(99,102,241,.1);color:#818cf8}
+.card .links{display:flex;gap:8px}
+.card .links a{font-size:0.8em;color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--border);border-radius:4px}
+.card .links a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pro-banner{text-align:center;padding:28px;background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(99,102,241,.1));border:1px solid rgba(245,158,11,.3);border-radius:var(--r);margin:24px 0}
+.pro-banner h3{font-size:1.2em;margin-bottom:8px}
+.pro-banner .price{font-size:1.6em;font-weight:700;color:var(--gold)}
+.pro-banner a{display:inline-block;margin-top:12px;padding:10px 28px;background:linear-gradient(135deg,var(--gold),#fbbf24);color:#000;border-radius:8px;text-decoration:none;font-weight:700}
+.footer{text-align:center;padding:32px 0;color:var(--muted);font-size:0.78em;border-top:1px solid var(--border);margin-top:32px}
+.footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.hero h1{font-size:1.6em}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Zero <span>Labs</span></h1>
+  <p>开发者效率工具矩阵 — Chrome 扩展 × VS Code 插件 × npm 包。免费使用，Pro 进阶。</p>
+  <div class="badges">
+    <span class="badge badge-1">🟢 10+ Chrome 扩展</span>
+    <span class="badge badge-2">🟣 5 VS Code 插件</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- Chrome -->
+<div class="section">
+  <h2>🌐 Chrome 扩展程序</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Quick Translate</h3>
+      <p>划词翻译 — 选中文字右键翻译，12 种语言互译，Google 驱动</p>
+      <div class="tags"><span class="tag">翻译</span><span class="tag">多语种</span><span class="tag">免费</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h3>YT Notes</h3>
+      <p>YouTube 时间戳笔记 — 边看边记，点击跳转，导出 Markdown</p>
+      <div class="tags"><span class="tag">视频</span><span class="tag">笔记</span><span class="tag">学习</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">📑</div>
+      <h3>Tab Sessions</h3>
+      <p>标签页会话管理 — 一键保存恢复，多会话分类，告别标签丢失</p>
+      <div class="tags"><span class="tag">标签管理</span><span class="tag">效率</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">📥</div>
+      <h3>Media Scraper</h3>
+      <p>网页媒体下载器 — 批量抓取图片视频，按尺寸类型筛选</p>
+      <div class="tags"><span class="tag">下载</span><span class="tag">素材</span><span class="tag">批量</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">✂️</div>
+      <h3>Smart Snipper</h3>
+      <p>智能截图 — 区域截图、文字提取、标注导出</p>
+      <div class="tags"><span class="tag">截图</span><span class="tag">标注</span><span class="tag">OCR</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Pass Gen</h3>
+      <p>随机密码生成器 — 高强度密码，离线工作，安全可靠</p>
+      <div class="tags"><span class="tag">安全</span><span class="tag">密码</span><span class="tag">离线</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Color Picker</h3>
+      <p>网页取色器 — 吸取任意颜色，自动复制 HEX/RGB</p>
+      <div class="tags"><span class="tag">取色</span><span class="tag">设计</span><span class="tag">前端</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">🔗</div>
+      <h3>Link Vault</h3>
+      <p>书签管理器 — 去重检测、快速搜索、批量清理</p>
+      <div class="tags"><span class="tag">书签</span><span class="tag">整理</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">❄️</div>
+      <h3>Tab Freeze</h3>
+      <p>标签页冻结 — 释放内存，告别 Chrome 吃内存</p>
+      <div class="tags"><span class="tag">内存</span><span class="tag">优化</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">📌</div>
+      <h3>Quick Dial</h3>
+      <p>新标签页导航 — 自定义快捷网址，一键直达</p>
+      <div class="tags"><span class="tag">导航</span><span class="tag">新标签</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VS Code -->
+<div class="section">
+  <h2>💻 VS Code 插件</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Code Pulse</h3>
+      <p>文件健康仪表盘 — TODO 追踪、圈复杂度、行数预警</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/vscode-code-pulse">GitHub</a><a href="https://github.com/yaofuzhang/vscode-code-pulse/releases">下载</a></div>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h3>Code Lens</h3>
+      <p>代码内联指标 — 函数上方显示复杂度、行数、TODO 数</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/vscode-code-lens">GitHub</a><a href="https://github.com/yaofuzhang/vscode-code-lens/releases">下载</a></div>
+    </div>
+    <div class="card">
+      <div class="icon">🔀</div>
+      <h3>Code Flow</h3>
+      <p>函数调用图可视化 — 力导向图渲染，拖拽缩放</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/vscode-code-flow">GitHub</a><a href="https://github.com/yaofuzhang/vscode-code-flow/releases">下载</a></div>
+    </div>
+    <div class="card">
+      <div class="icon">📸</div>
+      <h3>Code Snap</h3>
+      <p>代码截图美化 — 8 种主题，一键导出高清 PNG</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/vscode-code-snap">GitHub</a><a href="https://github.com/yaofuzhang/vscode-code-snap/releases">下载</a></div>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Code Doc</h3>
+      <p>智能注释生成 — 模板 JSDoc + AI 增强描述</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/vscode-code-doc">GitHub</a><a href="https://github.com/yaofuzhang/vscode-code-doc/releases">下载</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Pro -->
+<div class="pro-banner">
+  <h3>🚀 升级 Pro · 解锁全部功能</h3>
+  <div class="price">¥9.9 永久买断</div>
+  <p style="color:var(--muted);font-size:0.85em;margin-top:4px">单个插件 · 离线激活 · 永久有效</p>
+  <a href="/zerolabs-ext/pro/">获取激活码</a>
+</div>
+
+<!-- CI + npm -->
+<div class="section">
+  <h2>🔧 开发者工具</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Code Pulse Action</h3>
+      <p>GitHub Action — PR 时自动扫描代码健康，输出报告</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/zero-code-pulse-action">GitHub</a></div>
+    </div>
+    <div class="card">
+      <div class="icon">📦</div>
+      <h3>zero-code-analyzer</h3>
+      <p>npm 包 — 圈复杂度、健康评分、TODO 追踪引擎</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/zero-code-analyzer">GitHub</a></div>
+    </div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>Telegram Bot</h3>
+      <p>Zero Bot — /health 分析代码 · /crypto 量化信号 · /pro 激活码</p>
+      <div class="links"><a href="https://github.com/yaofuzhang/zero-telegram-bot">GitHub</a></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>Zero Labs · <a href="https://github.com/yaofuzhang">GitHub</a> · <a href="/zerolabs-ext/privacy-policy.html">隐私政策</a></p>
+  <p style="margin-top:4px">所有产品免费使用 · Pro 永久买断 ¥9.9</p>
+</div>
+
+</body>
+</html>
